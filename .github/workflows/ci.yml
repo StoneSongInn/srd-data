@@ -1,0 +1,34 @@
+# Checks the data with Tome's own linter, so a file that passes loads in Tome.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: data
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: StoneSongInn/tome
+          ref: 0ef48d3458a030f1cff2a2844c0c54a6e9328666 # main on 2026-12-13
+          persist-credentials: false
+          path: tome
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Check the data
+        run: node tome/scripts/lint-data.js data/srd-5.2.1.jsonl
