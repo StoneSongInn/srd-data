@@ -30,7 +30,7 @@ The file was generated on 2026-12-08 by a script that isn't kept, then extended 
 
 - **SRD 5.2.1 only.** Every name, number and sentence must come from the SRD 5.2.1. Nothing from any other book, no campaign settings and no homebrew.
 - **Say where it comes from.** A pull request names the part of the SRD it transcribes or corrects.
-- **Check it.** With a copy of Tome beside this folder: `node ../tome/scripts/lint-data.js srd-5.2.1.jsonl`. CI runs the same check, with the version of Tome named in `.github/workflows/ci.yml`.
+- **Check it.** Run `make lint`, which needs Node. It uses the version of Tome's linter named in the `Makefile`; for your own copy, `make lint TOME=../tome`. CI runs the same check.
 
 The format and its checks belong to Tome: propose changes to them there.
 

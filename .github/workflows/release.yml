@@ -1,0 +1,19 @@
+# Pushing a tag like v1.2.0 checks the data and publishes it as a GitHub
+# release, with its SHA-256 (SHA256SUMS). Tome's release-rules.json pins both.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: write # creates the release
+    uses: StoneSongInn/workflows/.github/workflows/release.yml@2a649fad0ae8b34c3036a75ed103d28a1e688042 # v0.1.0
+    with:
+      title: SRD data
+      node: "24"
