@@ -17,11 +17,11 @@ concurrency:
 
 jobs:
   standards:
-    uses: StoneSongInn/workflows/.github/workflows/standards.yml@be1dd855dda00331484fe0f940754398bd7a2a95 # v0.2.0
+    uses: StoneSongInn/workflows/.github/workflows/standards.yml@1a20b4c16d0cb68e0547ee3591967306e318b769 # v0.3.0
 
   # Checks the data with Tome's own linter, so a file that passes loads in Tome.
   test:
-    uses: StoneSongInn/workflows/.github/workflows/make.yml@be1dd855dda00331484fe0f940754398bd7a2a95 # v0.2.0
+    uses: StoneSongInn/workflows/.github/workflows/make.yml@1a20b4c16d0cb68e0547ee3591967306e318b769 # v0.3.0
     with:
       targets: lint test
       node: "24"
@@ -30,7 +30,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: StoneSongInn/workflows/.github/workflows/security.yml@be1dd855dda00331484fe0f940754398bd7a2a95 # v0.2.0
+    uses: StoneSongInn/workflows/.github/workflows/security.yml@1a20b4c16d0cb68e0547ee3591967306e318b769 # v0.3.0
 
   # Keep every job above in "needs": one left out can fail unnoticed.
   passed:
